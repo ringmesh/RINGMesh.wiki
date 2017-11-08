@@ -1,5 +1,17 @@
 # First steps
 
+## Get help
+This wiki page provides valuable information to use git.
+Use `git help` command to obtain more information about it.
+To obtain more information about a specific git command:
+
+`
+git help command
+`
+
+For instance, `git help add` provides information about the use
+of the `git add` command.
+
 ## Create a git repository
 `git init` is the git command to create a git repository.
 
@@ -57,3 +69,47 @@ git add file_one [file_two [...]]
 `
 git rm file_one [file_two [...]]
 `
+
+`git rm` also removes the file from the computer. To just remove
+the file from the repository but keep it in the computer:
+
+`
+git rm --cache file_one [file_two [...]]
+`
+
+## Move a file
+Use `git mv` to move a file from a location to another:
+
+`
+git mv /path/to/file_I_want_to_move /new/path/moved_file
+`
+
+You can use this command to rename a file.
+
+Note: If you want to move or rename a file, DO NOT remove it then
+change manually its path and readd it to git. Why? Because for git
+the file before moving has to relation at all this the file after
+moving. If you need to track the changes of this file through time,
+you will get a disconnection due to the remove and readd. `git mv`
+permits git to know that the files before and after moving are the
+same and avoid any tracking disconnection.
+
+## Cancel your changes
+If you changed a file but want to revert your changes:
+
+`
+git checkout -- file_one [file_two [...]]
+`
+
+## Find the guilty developer
+Use `git blame` to know which developers changed each line of a file
+(latest change for each file):
+
+`
+git blame file
+`
+
+## What have I done?
+To know all the changes you have done since the last commit, use
+`git status`. You will see the modified files, the added files, the
+removed files, and the untracked files.
