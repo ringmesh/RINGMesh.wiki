@@ -5,5 +5,5 @@ This page is a collection of interesting talks or materials about good practices
 * Rethinking Exceptions - Jason Turner: [talk](https://www.youtube.com/watch?v=OkgvqjJzH_Y)
 
 
-#Tools
+# Tools
 * Effective CMake - Daniel Pfeifer: [talk](https://www.youtube.com/watch?v=bsXLMQ6WgIk), [slides](https://github.com/boostcon/cppnow_presentations_2017/blob/master/05-19-2017_friday/effective_cmake__daniel_pfeifer__cppnow_05-19-2017.pdf)
