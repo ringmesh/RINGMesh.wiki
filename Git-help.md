@@ -54,6 +54,7 @@ To define them in your system (/where/is/your/home/directory/.gitconfig):
 `
 git config --global user.name "FirstName Surname"
 `
+
 `
 git config --global user.email your_email@something
 `
