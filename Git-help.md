@@ -1,6 +1,6 @@
 This wiki page provides valuable information to use git.
 
-#First steps
+# First steps
 
 ## Get help
 Use `git help` command to obtain more information about how to use
