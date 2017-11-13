@@ -1,8 +1,10 @@
+This wiki page provides valuable information to use git.
+
 #First steps
 
 ## Get help
-This wiki page provides valuable information to use git.
-Use `git help` command to obtain more information about it.
+Use `git help` command to obtain more information about how to use
+Git.
 To obtain more information about a specific git command:
 
 `
