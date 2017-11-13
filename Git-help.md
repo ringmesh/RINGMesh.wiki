@@ -1,4 +1,4 @@
-# First steps
+#First steps
 
 ## Get help
 This wiki page provides valuable information to use git.
@@ -76,6 +76,13 @@ git add file_one [file_two [...]]
 `
 
 `[X]` means that `X` is optional.
+
+To cancel this commit, i.e., if you added a file but it was a mistake
+(and if no commit have been performed yet):
+
+`
+git reset HEAD -- file
+`
 
 ## Remove files
 `git rm` is the git command to remove one or more files from the
@@ -174,3 +181,89 @@ the .gitignore), and do not touch to the other untracked files:
 `
 git clean -X -f
 `
+
+## Add untracked files and remove deleted files
+`git add -A` adds to the repository all the untracked files which
+are not ignored (not in the .gitignore), and removes all the
+tracked files which have been deleted from the computer (`rm` instead
+of `git rm`).
+
+# Update the repository with your changes (locally)
+
+## Commit your changes
+`git commit` is the git command to save your changes.
+It is recommended to perform a `git status` before commiting
+to avoid to commit something wrong.
+
+`git commit` will save in a changeset all the files you added or
+removed. Be careful, a tracked file which has been changed must
+be added `git add` before being commited. If not, the commit
+will not incorporate your changes concerning this file.
+
+`git commit` will open a text editor to make you write a commit
+message. Use `git commit -m "your message" to directly write a
+message commit when you run the `git commit` command.
+Do not neglect the importance of the commit messages. Write clear
+and detailed messages.
+
+## Add all the files before a commit
+The safe way to add all the tracked files which have been modified
+for the next commit is to use the option `-a`:
+
+`
+git commit -a -m "your message"
+`
+
+Another method is:
+
+`
+git add .
+`
+The problem of this method is that it will add all the untracked
+files which are not ignored.
+
+## Modify the commit message
+If you want to change the message of the commit:
+
+`
+git commit --amend
+`
+
+## Cancel the last commit
+`git reset HEAD^` is the git command to cancel the last commit.
+The files within your repository contain the modifications corresponding
+to this cancelled commit. So you can rework these files and commit
+again. This is convenient if your previous commit was almost done
+but needed a minor change.
+
+If you do not want to keep the changes corresponding to the last
+commit:
+
+`
+git reset --hard HEAD^
+`
+## Fake commit
+If you want to go back to a previous revision or go to another branch,
+you cannot do it if you have changed tracked files. An option is to
+first commit these files. For any reason, you may not want to commit
+your changes yet. To avoid the commit and keep your change:
+
+`
+git stash
+`
+
+This will revert all your files but keeps your changes locally.
+You can do whatever you want such as going to another revision.
+To recover your changes:
+
+`
+git stash apply
+`
+
+This command do not remove the saved changes from the stash. If you
+want to remove the changes from the stash, use instead:
+
+`
+git stash pop
+`
+
