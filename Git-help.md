@@ -140,7 +140,7 @@ removed files, and the untracked files.
 
 ## Find when a file was added to Git
 `
-git log --format=%aD <FILE> | tail -1
+git log --format=%aD file_to_check | tail -1
 `
 
 # Untracked files
