@@ -138,6 +138,11 @@ To know all the changes you have done since the last commit, use
 `git status`. You will see the modified files, the added files, the
 removed files, and the untracked files.
 
+## Find when a file was added to Git
+`
+git log --format=%aD <FILE> | tail -1
+`
+
 # Untracked files
 All the files that you have not added to the repository are untracked.
 `git status` lists all the untracked files if any.
