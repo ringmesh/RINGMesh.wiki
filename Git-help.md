@@ -125,6 +125,12 @@ If you changed a file but want to revert your changes:
 git checkout -- file_one [file_two [...]]
 `
 
+To revert all the modified files:
+
+`
+git reset --hard
+`
+
 ## Find the guilty developer
 Use `git blame` to know which developers changed each line of a file
 (latest change for each file):
