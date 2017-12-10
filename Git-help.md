@@ -69,7 +69,7 @@ repository directory to define the local configuration with
 `git config --local`.
 
 ## Formatting and Whitespace
-See https://git-scm.com/book/tr/v2/Customizing-Git-Git-Configuration.
+See the section **Formatting and Whitespace** in [this page](https://git-scm.com/book/tr/v2/Customizing-Git-Git-Configuration).
 
 # File managements
 
