@@ -283,6 +283,72 @@ want to remove the changes from the stash, use instead:
 git stash pop
 `
 
+# Branches
 
+TODO
 
+# Remote server
+
+A remote server is a repository in which the work of all the developers is
+synchronized. Several servers can be defined. For RINGMesh, there is only one
+official remote server which is the GitHub repository. This section describes
+how to handle your repository with the GitHub repository.
+
+If you cloned your repository from GitHub, by default your repository knows
+that your remote server is the one on GitHub.
+
+## Push your changes
+
+`git push` is the base command to send your changes from your repository to GitHub.
+Basically, your commits will be sent to the RINGMesh repository on GitHub.
+If you have several remote servers, after the `push` in this command, add
+the label of the remote server to which you want to push your changes. For instance,
+if the GitHub repository is labelled `origin` (usually the case),
+write: `git push origin`.
+
+This command alone only sends the commits of the current branch (if you do a
+`git branch`). If you want to push a specific branch:
+
+`
+git push my_branch_to_send
+`
+If your current branch is `my_branch_to_send`, so it is equivalent to `git push`.
+To push all the branches:
+
+`
+git push --all
+`
+
+You will get an error if you try to push a branch which does not exist in the
+GitHub repository. To overcome that:
+
+`
+git push --set-upstream origin new_branch_name
+`
+
+## Pull the changes
+
+To get the changes made by the other developers and pushed in the GitHub repository:
+
+`
+git pull
+`
+
+This command takes the changes and merges your current branch with the remote version.
+For instance, if you are in the branch called `my_work` and if there are new changes
+in this branch on the GitHub repository, the files in your local branch are merged
+with the changes. To avoid this merge:
+
+`
+git fetch
+`
+
+# Useful links
+
+ * (https://confluence.atlassian.com/bitbucketserver/basic-git-commands-776639767.html)
+ * (http://rogerdudler.github.io/git-guide/)
+ * (http://www.yolinux.com/TUTORIALS/Git-commands.html)
+ * (https://openclassrooms.com/courses/gerez-vos-codes-source-avec-git)
+ * (https://www.grafikart.fr/formations/git)
+ * (http://djibril.developpez.com/tutoriels/conception/pro-git/)
 
