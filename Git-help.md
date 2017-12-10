@@ -345,10 +345,10 @@ git fetch
 
 # Useful links
 
- * (https://confluence.atlassian.com/bitbucketserver/basic-git-commands-776639767.html)
- * (http://rogerdudler.github.io/git-guide/)
- * (http://www.yolinux.com/TUTORIALS/Git-commands.html)
- * (https://openclassrooms.com/courses/gerez-vos-codes-source-avec-git)
- * (https://www.grafikart.fr/formations/git)
- * (http://djibril.developpez.com/tutoriels/conception/pro-git/)
+ * https://confluence.atlassian.com/bitbucketserver/basic-git-commands-776639767.html
+ * http://rogerdudler.github.io/git-guide/
+ * http://www.yolinux.com/TUTORIALS/Git-commands.html
+ * https://openclassrooms.com/courses/gerez-vos-codes-source-avec-git
+ * https://www.grafikart.fr/formations/git
+ * http://djibril.developpez.com/tutoriels/conception/pro-git/
 
