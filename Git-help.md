@@ -285,7 +285,106 @@ git stash pop
 
 # Branches
 
-TODO
+Branch enables to have different versions of the code.
+Each developer can develop his/her own version without any bad implication on
+the work of another developer. In RINGMesh (and in Git in general) the default
+branch is called `master`. This branch is the main branch of RINGMesh and corresponds
+to the current stable development branch of RINGMesh. The branch called `stable`
+is a less advanced branch in terms of changes, but its goal is to be more stable
+(not a development branch but a release).
+
+You have to work on your own branch and then submit a pull request on GitHub to be able
+to merge your changes into the master branch.
+
+## Local branches versus remote branches
+In Git, there are local branches and remote branches. The remote branches are the one
+of the GitHub repository (remote server). The local branches correspond to the branches
+you are currently modifying (and are linked to a remote server branch (generally with the
+same name).
+
+## In which branch I am
+To see your local branches:
+
+`
+git branch
+`
+
+In the output of this command, a star indicates your current branch. To see the remote
+server branches in addition to your local branches:
+
+`
+git branch -a
+`
+
+The remote server branches begin by the name of the remote server (generally `origin`).
+
+## Go to a branch
+
+`
+git checkout branch_I_want_to_go
+`
+
+## Create a new branch
+
+`
+git checkout -b my_new_branch
+`
+
+## Delete a local branch
+
+`
+git branch -d local_branch_I_want_to_delete
+`
+
+This command only works if the local branch has been merged with the local mastewr. In theory you will
+never put the changes of a local branch into your local master since this must be done
+on GitHub remotely. After a merge on GitHub, you have to delete your local branch in a
+hard way (no check if the local branch has been merged with the local master):
+
+`
+git branch -D local_branch_I_want_to_delete
+`
+
+## Merge two branches
+Even if you will not merge your own branch into the master branch (done in GitHub),
+you will often do the reverse: merge the master branch into your development branch
+to take into account the works made by the other developer. Before merging be sure
+that you have the last version of the master (`git pull`, see the section about pull and push).
+Then, go to your development branch and:
+
+`
+git merge origin/master
+`
+
+If no conflict you are lucky! Else, Git will list the files that you have to manually
+modify. If for the merging you did:
+
+`
+git merge master
+`
+
+That may work if you pull the master from the remote server and that the changes
+have been applied to your local master (else you will merge with an old version of
+the master). The simplest way to have your local master up-to-date is:
+`git checkout master && git pull`.
+
+## Rename a branch
+
+`
+git checkout branch_I_want_to_rename
+git branch -m new_branch_name
+`
+
+## Go to a specific revision instead of a branch
+`git checkout branch_name` enables you to go to the current status of a branch.
+To go to a specific revision (= changeset or = a commit):
+
+`
+git checkout changeset_id
+`
+
+To get the changeset id, explore the history of the RINGMesh development with
+`git log`.
 
 # Remote server
 
